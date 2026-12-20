@@ -1,0 +1,13 @@
+# Secrets & environment config (never commit real credentials)
+env/config.php
+antigravity-brief-with-apify-token.txt
+
+# Local SQLite database & lock files
+sqlite_data/*.sqlite
+sqlite_data/*.sqlite-wal
+sqlite_data/*.sqlite-shm
+sqlite_data/*.lock
+
+# OS / editor noise
+.DS_Store
+Thumbs.db

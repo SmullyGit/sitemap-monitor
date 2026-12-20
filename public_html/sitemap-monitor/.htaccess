@@ -1,0 +1,12 @@
+# Prevent directory listing
+Options -Indexes
+
+# Block direct HTTP access to internal PHP library files
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^lib/ - [F,L]
+</IfModule>
+
+<FilesMatch "\.(sqlite|db|lock|log)$">
+    Require all denied
+</FilesMatch>
