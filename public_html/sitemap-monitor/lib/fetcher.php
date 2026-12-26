@@ -97,7 +97,7 @@ function fetchViaGhostFetch(string $url, int $timeout): array
             'ok' => false,
             'status' => 0,
             'body' => '',
-            'error' => 'Apify ghost-fetch is not configured in /env/config.php',
+            'error' => 'Apify ghost-fetch is not configured in /sitemap-monitor-files/config.php',
             'via' => 'ghost_fetch',
         ];
     }
@@ -187,7 +187,7 @@ function fetchViaGhostFetch(string $url, int $timeout): array
 }
 
 /**
- * Fetch a sitemap URL according to FETCH_MODE in /env/config.php.
+ * Fetch a sitemap URL according to FETCH_MODE in /sitemap-monitor-files/config.php.
  */
 function fetchSitemap(string $url): array
 {

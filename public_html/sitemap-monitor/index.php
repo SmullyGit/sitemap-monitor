@@ -249,7 +249,7 @@ $authed = isDashboardAuthenticated();
     <div class="login-wrap">
         <div class="login-card">
             <h1>Smully Sitemap Monitor</h1>
-            <p class="muted">Enter the team password from <code>/env/config.php</code> to continue.</p>
+            <p class="muted">Enter the team password from <code>/sitemap-monitor-files/config.php</code> to continue.</p>
             <?php if ($loginError !== ''): ?>
                 <div class="alert alert-error"><?= htmlspecialchars($loginError, ENT_QUOTES, 'UTF-8') ?></div>
             <?php endif; ?>

@@ -1,7 +1,7 @@
 <?php
 /**
  * Authentication helpers:
- * - Dashboard: password-only PHP session gate reading DASHBOARD_PASS from /env/config.php
+ * - Dashboard: password-only PHP session gate reading DASHBOARD_PASS from /sitemap-monitor-files/config.php
  * - REST API: custom X-API-Key header validated via hash_equals() against API_SECRET_KEY
  */
 
@@ -40,7 +40,7 @@ function verifyDashboardPassword(string $input): bool
         return false;
     }
 
-    // Support either a password_hash() digest or a plain password in /env/config.php
+    // Support either a password_hash() digest or a plain password in /sitemap-monitor-files/config.php
     if (str_starts_with($configured, '$2y$') || str_starts_with($configured, '$argon2')) {
         return password_verify($input, $configured);
     }

@@ -1,12 +1,12 @@
 # Secrets & environment config (never commit real credentials)
-env/config.php
+sitemap-monitor-files/config.php
 antigravity-brief-with-apify-token.txt
 
 # Local SQLite database & lock files
-sqlite_data/*.sqlite
-sqlite_data/*.sqlite-wal
-sqlite_data/*.sqlite-shm
-sqlite_data/*.lock
+sitemap-monitor-files/data/*.sqlite
+sitemap-monitor-files/data/*.sqlite-wal
+sitemap-monitor-files/data/*.sqlite-shm
+sitemap-monitor-files/data/*.lock
 
 # OS / editor noise
 .DS_Store

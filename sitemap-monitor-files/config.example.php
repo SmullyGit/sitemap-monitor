@@ -2,15 +2,16 @@
 /**
  * Smully XML Sitemap Monitor - Environment Configuration
  *
- * Copy this file to /env/config.php on your Xneelo server (outside public_html)
+ * Copy this file to /sitemap-monitor-files/config.php on your server (outside public_html)
  * and fill in your real credentials and settings.
  */
 
-// Base directories (relative to this /env/ folder)
+// Base directories (relative to this /sitemap-monitor-files/ folder)
+define('FILES_DIR', __DIR__);
 define('ROOT_DIR', dirname(__DIR__));
 define('APP_DIR', ROOT_DIR . '/public_html/sitemap-monitor');
-define('DB_PATH', ROOT_DIR . '/sqlite_data/sitemap_monitor.sqlite');
-define('LOCK_FILE', ROOT_DIR . '/sqlite_data/worker.lock');
+define('DB_PATH', FILES_DIR . '/data/sitemap_monitor.sqlite');
+define('LOCK_FILE', FILES_DIR . '/data/worker.lock');
 
 // Timezone for project schedules and timestamps
 define('APP_TIMEZONE', 'Africa/Johannesburg');

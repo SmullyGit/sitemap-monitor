@@ -8,7 +8,7 @@
 declare(strict_types=1);
 
 require_once dirname(__DIR__) . '/public_html/sitemap-monitor/lib/bootstrap.php';
-require_once dirname(__DIR__) . '/cron/worker.php';
+require_once dirname(__DIR__) . '/sitemap-monitor-files/worker.php';
 
 $passed = 0;
 $failed = 0;

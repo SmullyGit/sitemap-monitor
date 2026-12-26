@@ -24,18 +24,17 @@ Built to run on cheap **shared Apache hosting** (PHP + SQLite + Vue 3 via CDN) w
 
 ## Server Folder Layout (FTP)
 
-Upload the folders so your hosting account looks like this (keeping secrets, database, and cron outside `public_html`):
+You only need to upload **two folders** to your hosting account—one private folder above `public_html` (`sitemap-monitor-files/`) and one web folder inside `public_html` (`sitemap-monitor/`). You do **not** need to upload `README.md`, `LICENSE`, or `tests/` to your server.
 
 ```text
 /
-├── env/
-│   └── config.php                  # Copy from env/config.example.php & set your keys
-├── sqlite_data/
-│   └── sitemap_monitor.sqlite      # Created automatically on first run
-├── cron/
-│   └── worker.php                  # Triggered by your host's Cron Jobs panel
+├── sitemap-monitor-files/          # Upload above public_html (keeps secrets, DB & cron private)
+│   ├── config.php                  # Copy from config.example.php & set your keys
+│   ├── worker.php                  # Triggered by your host's Cron Jobs panel
+│   └── data/
+│       └── sitemap_monitor.sqlite  # Created automatically on first run
 └── public_html/
-    └── sitemap-monitor/            # (Rename if desired; update APP_DIR in /env/config.php)
+    └── sitemap-monitor/            # (Rename if desired; update APP_DIR in config.php)
         ├── .htaccess
         ├── index.php               # Dashboard UI (Vue 3 CDN + session login gate)
         ├── api.php                 # REST API for scripts / AI agents (X-API-Key header)
@@ -53,19 +52,20 @@ Upload the folders so your hosting account looks like this (keeping secrets, dat
 
 ## Setup Steps (FTP)
 
-1. Copy `env/config.example.php` to `env/config.php` on your server (outside `public_html`) and configure:
+1. Upload `sitemap-monitor-files/` above `public_html`, and upload `public_html/sitemap-monitor/` into your `public_html/` folder.
+2. Inside `sitemap-monitor-files/`, copy `config.example.php` to `config.php` and configure:
    - `DASHBOARD_PASS` — password for the web dashboard (plain text or a PHP `password_hash()` string)
    - `API_SECRET_KEY` — random secret key sent in the `X-API-Key` header for API calls
    - `FETCH_MODE` — `direct` (PHP cURL only), `direct_then_ghost` (cURL first, Apify fallback), or `ghost_fetch`
    - `APIFY_TOKEN` — optional; only needed if using `ghost_fetch` / `direct_then_ghost`
    - `APP_TIMEZONE` — defaults to `Africa/Johannesburg`; set to your local timezone
-2. Make sure `/sqlite_data/` is writable by PHP.
-3. Visit `https://your-domain/sitemap-monitor/` and sign in — the SQLite database and schema are created automatically on first load.
-4. In your **shared host's Cron Jobs panel**, schedule `cron/worker.php` to run periodically (e.g. every 10 minutes or every 2 hours):
+3. Make sure `sitemap-monitor-files/data/` is writable by PHP.
+4. Visit `https://your-domain/sitemap-monitor/` and sign in — the SQLite database and schema are created automatically on first load.
+5. In your **shared host's Cron Jobs panel**, schedule `sitemap-monitor-files/worker.php` to run periodically (e.g. every 10 minutes or every 2 hours):
    ```bash
-   php /path/to/your/home/cron/worker.php
+   php /path/to/your/home/sitemap-monitor-files/worker.php
    ```
-   *(If your host limits cron frequency to every 1–2 hours, increase `CRON_BATCH_SIZE` in `/env/config.php` to `15` or `20` so larger projects finish in 1–2 ticks.)*
+   *(If your host limits cron frequency to every 1–2 hours, increase `CRON_BATCH_SIZE` in `sitemap-monitor-files/config.php` to `15` or `20` so larger projects finish in 1–2 ticks.)*
 
 ## REST API (`api.php`)
 

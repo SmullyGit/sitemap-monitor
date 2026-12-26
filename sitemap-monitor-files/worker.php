@@ -3,8 +3,8 @@
 /**
  * Smully XML Sitemap Monitor - CLI Cron Worker
  *
- * Schedule this in Xneelo konsoleH Cron Jobs every 10 minutes:
- *   php /usr/home/<user>/cron/worker.php
+ * Schedule this in your host's Cron Jobs panel (e.g. every 10 minutes):
+ *   php /usr/home/<user>/sitemap-monitor-files/worker.php
  *
  * Safe to run repeatedly: guarded by flock(), processes at most CRON_BATCH_SIZE
  * sitemaps sequentially with CRAWL_DELAY_SECONDS between requests.
@@ -18,10 +18,10 @@ if (PHP_SAPI !== 'cli') {
     exit(1);
 }
 
-// Load config first so APP_DIR can be customized in /env/config.php
-$configPath = dirname(__DIR__) . '/env/config.php';
+// Load config first so APP_DIR can be customized in /sitemap-monitor-files/config.php
+$configPath = __DIR__ . '/config.php';
 if (!is_file($configPath)) {
-    $configPath = dirname(__DIR__) . '/env/config.example.php';
+    $configPath = __DIR__ . '/config.example.php';
 }
 require_once $configPath;
 
@@ -194,7 +194,7 @@ function processQueueBatch(PDO $pdo, int $batchSize, int $delaySeconds): int
 
 // Only execute main loop when invoked directly (allows tests to include helper functions cleanly)
 if (realpath($_SERVER['SCRIPT_FILENAME'] ?? '') === realpath(__FILE__)) {
-    $lockPath = defined('LOCK_FILE') ? LOCK_FILE : (dirname(__DIR__) . '/sqlite_data/worker.lock');
+    $lockPath = defined('LOCK_FILE') ? LOCK_FILE : (__DIR__ . '/data/worker.lock');
     $lockDir = dirname($lockPath);
     if (!is_dir($lockDir)) {
         mkdir($lockDir, 0750, true);

@@ -6,22 +6,23 @@
 declare(strict_types=1);
 
 $configCandidates = [];
+$exampleCandidates = [];
 
 // Xneelo shared hosting maps public_html -> /usr/www/users/<user>/ while FTP root is /usr/home/<user>/
 if (preg_match('#^/usr/www/(?:wwws/)?users/([^/]+)#', __DIR__, $m)) {
     $xneeloHome = '/usr/home/' . $m[1];
-    $configCandidates[] = $xneeloHome . '/env/config.php';
-    $configCandidates[] = $xneeloHome . '/env/config.example.php';
+    $configCandidates[] = $xneeloHome . '/sitemap-monitor-files/config.php';
+    $exampleCandidates[] = $xneeloHome . '/sitemap-monitor-files/config.example.php';
 }
 
 for ($depth = 2; $depth <= 5; $depth++) {
     $base = dirname(__DIR__, $depth);
-    $configCandidates[] = $base . '/env/config.php';
-    $configCandidates[] = $base . '/env/config.example.php';
+    $configCandidates[] = $base . '/sitemap-monitor-files/config.php';
+    $exampleCandidates[] = $base . '/sitemap-monitor-files/config.example.php';
 }
 
 $configLoaded = false;
-foreach ($configCandidates as $candidate) {
+foreach (array_merge($configCandidates, $exampleCandidates) as $candidate) {
     if (@is_file($candidate)) {
         require_once $candidate;
         $configLoaded = true;
@@ -33,8 +34,8 @@ if (!$configLoaded) {
     http_response_code(500);
     header('Content-Type: application/json; charset=utf-8');
     echo json_encode([
-        'error' => 'Configuration file not found in /env/config.php',
-        'hint' => 'Ensure /env/config.php exists above public_html (or check PHP open_basedir).',
+        'error' => 'Configuration file not found in /sitemap-monitor-files/config.php',
+        'hint' => 'Ensure /sitemap-monitor-files/config.php exists above public_html (or check PHP open_basedir).',
         'open_basedir' => ini_get('open_basedir') ?: 'none',
     ]);
     exit(1);
