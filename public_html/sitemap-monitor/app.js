@@ -39,6 +39,9 @@ createApp({
                 url: '',
                 entries: [],
             },
+            helpModal: {
+                open: false,
+            },
         };
     },
 
@@ -230,6 +233,10 @@ createApp({
             } finally {
                 this.diffModal.loading = false;
             }
+        },
+
+        openHelpModal() {
+            this.helpModal.open = true;
         },
 
         openHistoryModal() {

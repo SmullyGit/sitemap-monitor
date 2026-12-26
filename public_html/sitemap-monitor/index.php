@@ -273,6 +273,7 @@ $authed = isDashboardAuthenticated();
                 </span>
             </div>
             <div class="topbar-right">
+                <button class="btn" @click="openHelpModal()">How to Use</button>
                 <button class="btn" @click="openHistoryModal()">URL History</button>
                 <button class="btn" @click="loadDashboard()" :disabled="loading">Refresh</button>
                 <button class="btn btn-primary" @click="openProjectModal()">+ New Project</button>
@@ -473,6 +474,42 @@ $authed = isDashboardAuthenticated();
 
                 <div class="modal-actions">
                     <button class="btn" @click="historyModal.open = false">Close</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- How to Use Modal -->
+        <div v-if="helpModal.open" class="modal-backdrop" @click.self="helpModal.open = false">
+            <div class="modal modal-lg">
+                <h3>How to Use</h3>
+                <div class="help-content">
+                    <div class="help-section">
+                        <h4>Set Up a Project</h4>
+                        <p>
+                            A project can be for your own brand or your client's brand. Add your (or your client's)
+                            sitemaps along with your competitors' sitemaps — focus on the ones listing content that
+                            shows up in search engines, like blog posts, product category pages, and service pages.
+                        </p>
+                    </div>
+                    <div class="help-section">
+                        <h4>Pick the Right Sitemaps</h4>
+                        <p>
+                            The best sitemaps to add are focused ones like <code>page-sitemap.xml</code> or
+                            <code>post-sitemap.xml</code>. Skip giant, noisy files like
+                            <code>random-huge-product-feed-with-no-lastmods.xml</code> — they eat up your crawl
+                            budget and bloat your dashboard for no real added value.
+                        </p>
+                    </div>
+                    <div class="help-section">
+                        <h4>What URL History Is For</h4>
+                        <p>
+                            Click <strong>URL History</strong> in the top bar and paste an exact page URL to see a
+                            timeline of when that specific page was discovered, updated, or removed across past checks.
+                        </p>
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button class="btn btn-primary" @click="helpModal.open = false">Got it</button>
                 </div>
             </div>
         </div>

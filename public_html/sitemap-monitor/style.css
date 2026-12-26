@@ -209,3 +209,14 @@ input, select {
     font-size: 13px;
 }
 .diff-row:last-child { border-bottom: none; }
+
+.help-content { display: flex; flex-direction: column; gap: 14px; }
+.help-section h4 { margin: 0 0 4px; font-size: 14px; color: var(--text); }
+.help-section p { margin: 0; font-size: 14px; color: var(--muted); line-height: 1.5; }
+.help-section code {
+    background: #eef1f6;
+    color: var(--text);
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-size: 12.5px;
+}

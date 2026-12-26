@@ -2,6 +2,8 @@
 
 A lightweight, self-hosted tool that watches XML sitemaps on a schedule and tells you what changed from week to week.
 
+![Smully XML Sitemap Monitor Dashboard](public_html/sitemap-monitor/sitemap-monitor.png)
+
 Most websites publish one or more XML sitemaps listing their pages and last-modified dates. By checking your own sitemaps and your competitors' sitemaps on a regular weekly or monthly cadence, you can see **new pages published**, **existing pages updated**, and **pages removed**—giving you practical competitive SEO intelligence to spot content pushes, site restructures, and pruning early so you can respond to changes in the SERPs.
 
 Built to run on cheap **shared Apache hosting** (PHP + SQLite + Vue 3 via CDN) with plain FTP uploads, no SSH, and zero Composer dependencies.
@@ -39,6 +41,7 @@ Upload the folders so your hosting account looks like this (keeping secrets, dat
         ├── api.php                 # REST API for scripts / AI agents (X-API-Key header)
         ├── app.js
         ├── style.css
+        ├── sitemap-monitor.png
         └── lib/
             ├── auth.php
             ├── bootstrap.php
